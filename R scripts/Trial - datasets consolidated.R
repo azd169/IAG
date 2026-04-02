@@ -1,0 +1,33 @@
+library(dplyr)
+
+#Import the master spreadsheet template
+#from work computer
+tanner<-read.csv("C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\tanner.csv",header = TRUE)
+catcreek<-read.csv("C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\catcreek.csv",header = TRUE)
+nrcs<-read.csv("C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\nrcs.csv",header = TRUE)
+mangold<-read.csv("C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\mangold.csv",header = TRUE)
+mt_emily<-read.csv("C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\mt_emily.csv",header = TRUE)
+idaho1<-read.csv("C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\idaho1.csv",header = TRUE)
+idahoCGPP<-read.csv("C:\\Users\\andre\\Documents\\R working directory\\idahoCGPP.csv", header=T)
+coversmt<-read.csv("C:\\Users\\andre\\Documents\\R working directory\\coversmt.csv", header=T)
+preacher<-read.csv("C:\\Users\\andre\\Documents\\R working directory\\preacher.csv", header=T)
+ 
+tanner1<-aggregate(tanner, list(tanner$plot), mean)
+catcreek1<-aggregate(catcreek, list(catcreek$plot), mean)
+nrcs1<-aggregate(nrcs, list(nrcs$plot), mean)
+mangold1<-aggregate(mangold, list(mangold$plot), mean)
+mt_emily1<-aggregate(mt_emily, list(mt_emily$plot), mean)
+idaho1_1<-aggregate(idaho1, list(idaho1$plot), mean)
+idahoCGPP1<-aggregate(idahoCGPP, list(idahoCGPP$plot), mean)
+coversmt1<-aggregate(coversmt, list(coversmt$Plot), mean)
+preacher1<-aggregate(preacher, list(preacher$Plot), mean)
+
+write.csv(tanner1, "C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\tanner1.csv", row.names=TRUE)
+write.csv(catcreek1, "C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\catcreek1.csv", row.names=TRUE)
+write.csv(nrcs1, "C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\nrcs1.csv", row.names=TRUE)
+write.csv(mangold1, "C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\mangold1.csv", row.names=TRUE)
+write.csv(mt_emily1, "C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\mt_emily1.csv", row.names=TRUE)
+write.csv(idaho1_1, "C:\\Users\\adestef2\\Documents\\Andrea\\R Working Directory\\idaho1_1.csv", row.names=TRUE)
+write.csv(idahoCGPP1, "C:\\Users\\andre\\Documents\\R working directory\\idahoCGPP1.csv",row.names=TRUE)
+write.csv(coversmt1, "C:\\Users\\andre\\Documents\\R working directory\\coversmt1.csv",row.names=TRUE)
+write.csv(preacher1, "C:\\Users\\andre\\Documents\\R working directory\\preacher1.csv",row.names=TRUE)
